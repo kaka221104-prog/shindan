@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>次のステージ診断｜あなたの成長を止めている見えない壁を発見する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f4f8f5;
+  min-height: 100vh;
+  color: #1a2e22;
+}
+
+.page { max-width: 640px; margin: 0 auto; padding: 0 0 4rem; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(160deg, #0a2a1a 0%, #143d26 60%, #1a5233 100%);
+  padding: 3.5rem 2rem 3rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #7aba8a;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  color: #f0f7f2;
+  line-height: 1.6;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.hero-divider {
+  width: 36px; height: 1px;
+  background: #4a9960;
+  margin: 1.2rem auto;
+}
+.hero-sub {
+  font-size: 13px;
+  color: #8bc49a;
+  line-height: 1.8;
+}
+
+/* PROGRESS */
+.progress-wrap {
+  background: #fff;
+  border-bottom: 1px solid #d0e4d8;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.prog-bar-bg {
+  flex: 1; height: 5px;
+  background: #d8ead e;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e0eee5;
+}
+.prog-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2a7a45, #4a9960);
+  border-radius: 10px;
+  transition: width 0.45s cubic-bezier(.4,0,.2,1);
+}
+.prog-text {
+  font-size: 12px;
+  color: #5a7a64;
+  font-weight: 500;
+  min-width: 48px;
+  text-align: right;
+}
+
+/* QUESTION */
+.q-card {
+  background: #fff;
+  margin: 1.5rem 1rem;
+  border-radius: 16px;
+  padding: 2rem 1.5rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(20,61,38,0.07);
+}
+.q-num {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #2a7a45;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.q-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 19px;
+  color: #0f2a1a;
+  line-height: 1.7;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.q-sub {
+  font-size: 13px;
+  color: #5a7a64;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+}
+
+/* OPTIONS */
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.2rem;
+  background: #f7faf8;
+  border: 1.5px solid #d0e4d8;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+  width: 100%;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.opt-btn:hover {
+  border-color: #2a7a45;
+  background: #f0faf4;
+  transform: translateX(2px);
+}
+.opt-btn.selected {
+  border-color: #2a7a45;
+  background: #eaf6ef;
+}
+.opt-circle {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid #c0d8c8;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+}
+.opt-btn.selected .opt-circle {
+  background: #2a7a45;
+  border-color: #2a7a45;
+}
+.opt-check { display: none; }
+.opt-btn.selected .opt-check { display: block; }
+.opt-label { font-size: 15px; color: #1a2e22; line-height: 1.5; }
+
+/* SCALE LABELS */
+.scale-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #8aaa94;
+  margin-bottom: 0.75rem;
+  padding: 0 4px;
+}
+
+/* NAV */
+.nav-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 1rem;
+  padding: 0.5rem 0;
+}
+.btn-back {
+  font-size: 13px;
+  color: #5a7a64;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  padding: 10px 4px;
+  transition: opacity 0.18s;
+}
+.btn-back:hover { opacity: 0.6; }
+.btn-next {
+  background: #1a5233;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem 2.2rem;
+  font-size: 15px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: all 0.18s;
+  box-shadow: 0 4px 12px rgba(26,82,51,0.2);
+}
+.btn-next:hover { background: #143d26; transform: translateY(-1px); }
+.btn-next:disabled {
+  background: #b0ccba;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+/* RESULT */
+.result-hero {
+  background: linear-gradient(160deg, #0a2a1a 0%, #143d26 60%, #1a5233 100%);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+}
+.result-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #7aba8a;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.result-type {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px;
+  color: #f0f7f2;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+.result-badge {
+  display: inline-block;
+  background: rgba(74,153,96,0.25);
+  border: 1px solid #4a9960;
+  color: #a8ddb8;
+  font-size: 12px;
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+}
+
+.result-body { padding: 1.5rem 1rem; }
+.result-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 12px rgba(20,61,38,0.07);
+}
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #2a7a45;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.result-desc {
+  font-size: 15px;
+  color: #1a2e22;
+  line-height: 1.9;
+}
+.trait-list { list-style: none; }
+.trait-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e8f2ec;
+  font-size: 14px;
+  color: #2a3d30;
+  line-height: 1.6;
+}
+.trait-item:last-child { border-bottom: none; }
+.trait-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #2a7a45;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* CTA */
+.cta-card {
+  background: linear-gradient(135deg, #0a2a1a 0%, #143d26 100%);
+  border-radius: 16px;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  margin: 0 0 1rem;
+}
+.cta-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  color: #f0f7f2;
+  font-weight: 700;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.cta-points {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+.cta-point {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #8bc49a;
+  padding: 5px 0;
+}
+.cta-check {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: rgba(74,153,96,0.3);
+  border: 1px solid #4a9960;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cta-btn {
+  display: block;
+  background: #fff;
+  color: #1a5233;
+  border: none;
+  border-radius: 10px;
+  padding: 1.1rem 2rem;
+  font-size: 16px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: all 0.18s;
+  width: 100%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.cta-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.cta-note {
+  font-size: 11px;
+  color: #5a8a6a;
+  margin-top: 0.75rem;
+}
+
+/* UTIL */
+.hidden { display: none; }
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .hero { padding: 2.5rem 1.25rem 2.25rem; }
+  .hero-title { font-size: 22px; }
+  .q-card { margin: 1rem 0.75rem; padding: 1.5rem 1.25rem 1.25rem; }
+  .q-text { font-size: 17px; }
+  .nav-area { margin: 0 0.75rem; }
+  .result-body { padding: 1.25rem 0.75rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- QUIZ VIEW -->
+  <div id="quiz-view">
+    <div class="hero">
+      <div class="hero-eyebrow">Next Stage Diagnosis</div>
+      <div class="hero-title">あなたの成長を止めている<br>見えない壁を発見する</div>
+      <div class="hero-divider"></div>
+      <div class="hero-sub">年収700万円以上・管理職・経営者・個人事業主向け<br>所要時間：約1〜2分（全10問）</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="prog-bar-bg">
+        <div class="prog-bar-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+      <div class="prog-text" id="prog-text">0 / 10</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num" id="q-num">Q1</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-sub" id="q-sub"></div>
+      <div class="scale-hint">
+        <span>まったく思わない</span>
+        <span>非常にそう思う</span>
+      </div>
+      <div class="options" id="options-list"></div>
+    </div>
+
+    <div class="nav-area">
+      <button class="btn-back" id="btn-back" onclick="prevQ()">← 前の質問へ</button>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>次へ →</button>
+    </div>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div id="result-view" class="hidden">
+    <div class="result-hero">
+      <div class="result-eyebrow">診断結果</div>
+      <div class="result-type" id="res-type"></div>
+      <div class="result-badge" id="res-badge"></div>
+    </div>
+    <div class="result-body">
+      <div class="result-card">
+        <div class="section-label">あなたの現在地</div>
+        <div class="result-desc" id="res-desc"></div>
+      </div>
+      <div class="result-card">
+        <div class="section-label">このタイプの特徴</div>
+        <ul class="trait-list" id="res-traits"></ul>
+      </div>
+      <div class="cta-card">
+        <div class="cta-title" id="res-cta-title"></div>
+        <div class="cta-points">
+          <div class="cta-point"><div class="cta-check"><svg width="8" height="8" viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" fill="none" stroke="#7aba8a" stroke-width="1.5" stroke-linecap="round"/></svg></div>60分 / Zoom / 完全無料</div>
+          <div class="cta-point"><div class="cta-check"><svg width="8" height="8" viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" fill="none" stroke="#7aba8a" stroke-width="1.5" stroke-linecap="round"/></svg></div>あなただけの次のステージへのロードマップを作成</div>
+          <div class="cta-point"><div class="cta-check"><svg width="8" height="8" viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2" fill="none" stroke="#7aba8a" stroke-width="1.5" stroke-linecap="round"/></svg></div>無理な勧誘は一切ありません</div>
+        </div>
+        <a class="cta-btn" href="YOUR_LP_URL_HERE" id="cta-btn">無料個別相談を予約する →</a>
+        <div class="cta-note">※ 個別相談は毎月人数限定でお受けしています</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const Qs = [
+  { text: "今の成果・収入に満足しきれず、「まだ自分はここではない」という感覚がある", sub: "売上、収入、役職などが上がっても、どこか渇望が残っている" },
+  { text: "一人で頑張ることに限界を感じており、組織化・仕組み化への関心がある", sub: "個人プレーを超えて、チームや組織として成果を出したいと思っている" },
+  { text: "売上や収入の拡大だけでなく、人生全体（家族・健康・人間関係）の充実を求めている", sub: "お金だけの成功ではなく、人生そのものを豊かにしたいという感覚がある" },
+  { text: "周囲の成長や幸せに貢献することに、純粋な喜びを感じる", sub: "自分だけが成功するより、チームや関わる人全員が成長する環境を作りたい" },
+  { text: "自分の使命・ビジョンを明確にし、それに向かって本気で動きたいと思っている", sub: "何のために働くのか、自分の存在意義を深く問い続けている" },
+  { text: "成功しているように見えるが、内側では「まだ本気を出し切れていない」という感覚がある", sub: "外側の実績とは裏腹に、自分の本来の力を発揮できていないもどかしさがある" },
+  { text: "人を育てるリーダーとして、チームを最高の成果へ導く力を身につけたい", sub: "一人ひとりの強みを活かし、組織全体のパフォーマンスを最大化したい" },
+  { text: "自分の内面（思考・感情・信念）を整えることが、外側の成果につながると感じている", sub: "行動や戦略だけでなく、自分自身のあり方が結果に影響すると思っている" },
+  { text: "「For Me（自分のため）」より「For You（他者のため）」の精神で生きたいと思っている", sub: "自分の成功を、周囲や社会の幸せに還元していきたいという意識がある" },
+  { text: "副業・起業・事業拡大など、新たなステージへ向けて具体的に動いているか、動きたいと思っている", sub: "現状に安住せず、次のフェーズに挑戦する意欲がある" }
+];
+
+const OPTS = [
+  { label: "まったくそう思わない", score: 1 },
+  { label: "あまりそう思わない", score: 2 },
+  { label: "どちらともいえない", score: 3 },
+  { label: "ややそう思う", score: 4 },
+  { label: "非常にそう思う", score: 5 },
+];
+
+const RESULTS = {
+  high: {
+    type: "ビジョナリー型リーダー",
+    badge: "次のステージへ最も近い",
+    desc: "あなたはすでに高い成果を出しながら、自己超越・社会貢献・チームリーダーシップへの強い意識を持っています。「For You」の精神が根付いており、次のステージは「個人の成功」から「組織・社会への影響力の拡大」です。成果を5倍・10倍にするための土台は、すでにあなたの中にあります。",
+    traits: [
+      "成果が出ているからこそ、次の意味・使命を求めている",
+      "自分の成功を周囲の幸せに還元したいという強い意識がある",
+      "組織化・仕組み化によって、さらに大きな影響力を生み出せる段階",
+      "潜在意識レベルでの「器の拡張」が次の成長の鍵になる",
+    ],
+    cta: "あなたの「次のステージ」への具体的な道筋を、個別相談で一緒に描きましょう。"
+  },
+  mid: {
+    type: "ハイパフォーマー成長型",
+    badge: "次のステージへの準備段階",
+    desc: "高い行動力と成果を持ちながら、どこかで「天井」を感じているタイプです。個人プレーの限界を超え、組織・チームを動かすリーダーへと進化するフェーズにあります。内面の整理と戦略の掛け合わせが、次の突破口になります。",
+    traits: [
+      "個人としての実力は高いが、スケールアップに課題がある",
+      "チームや組織を巻き込む力をさらに強化できる段階",
+      "売上・収入拡大と人生の充実を同時に実現するタイミング",
+      "「自分と繋がる・他者と繋がる」という視点が次の鍵になる",
+    ],
+    cta: "成長の天井を突破するための「見えない壁」を、個別相談で特定しましょう。"
+  },
+  low: {
+    type: "プレイヤー脱却準備型",
+    badge: "次のステージへの入り口",
+    desc: "現状に一定の成果を持ちながら、まだ多くの可能性が眠っています。組織化・リーダーシップ・内面の成長への関心が芽生えており、今が「個人プレーヤー」から「次のステージ」への転換点です。一歩踏み出す勇気が、大きな変化を生みます。",
+    traits: [
+      "まだ本来の力の一部しか使えていない可能性がある",
+      "「For Me」から「For You」への意識シフトが成長を加速させる",
+      "外側の戦略より先に、内面の土台を整えることが重要",
+      "個別相談で自分の強みと可能性を再発見できる段階",
+    ],
+    cta: "あなたの本来の可能性を引き出す第一歩を、個別相談で踏み出しましょう。"
+  }
+};
+
+let current = 0;
+let answers = new Array(10).fill(null);
+
+function render() {
+  const q = Qs[current];
+  document.getElementById('q-num').textContent = 'Q' + (current + 1);
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-sub').textContent = q.sub;
+  document.getElementById('prog-fill').style.width = (current / 10 * 100) + '%';
+  document.getElementById('prog-text').textContent = current + ' / 10';
+
+  const back = document.getElementById('btn-back');
+  back.style.opacity = current === 0 ? '0.25' : '1';
+  back.disabled = current === 0;
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  OPTS.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (answers[current] === i ? ' selected' : '');
+    btn.innerHTML = `
+      <span class="opt-circle">
+        <svg class="opt-check" width="12" height="12" viewBox="0 0 12 12">
+          <polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="opt-label">${o.label}</span>`;
+    btn.onclick = () => selectOpt(i);
+    list.appendChild(btn);
+  });
+
+  const btnNext = document.getElementById('btn-next');
+  btnNext.disabled = answers[current] === null;
+  btnNext.textContent = current === 9 ? '診断結果を見る →' : '次へ →';
+}
+
+function selectOpt(i) {
+  answers[current] = i;
+  render();
+}
+
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current < 9) {
+    current++;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    render();
+  } else {
+    showResult();
+  }
+}
+
+function prevQ() {
+  if (current > 0) {
+    current--;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    render();
+  }
+}
+
+function showResult() {
+  const total = answers.reduce((s, a) => s + OPTS[a].score, 0);
+  const r = total >= 38 ? RESULTS.high : total >= 25 ? RESULTS.mid : RESULTS.low;
+
+  document.getElementById('quiz-view').classList.add('hidden');
+  const rv = document.getElementById('result-view');
+  rv.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  document.getElementById('res-type').textContent = r.type;
+  document.getElementById('res-badge').textContent = r.badge;
+  document.getElementById('res-desc').textContent = r.desc;
+  document.getElementById('res-cta-title').textContent = r.cta;
+
+  const ul = document.getElementById('res-traits');
+  ul.innerHTML = r.traits.map(t =>
+    `<li class="trait-item"><span class="trait-dot"></span>${t}</li>`
+  ).join('');
+}
+
+render();
+</script>
+</body>
+</html>
